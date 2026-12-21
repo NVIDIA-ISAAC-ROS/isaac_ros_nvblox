@@ -18,7 +18,11 @@
 #ifndef NVBLOX_ROS__CONVERSIONS__ESDF_SLICE_CONVERSIONS_HPP_
 #define NVBLOX_ROS__CONVERSIONS__ESDF_SLICE_CONVERSIONS_HPP_
 
-#include <nvblox/nvblox.h>
+#include <nvblox/core/cuda_stream.h>
+#include <nvblox/core/types.h>
+#include <nvblox/core/unified_ptr.h>
+#include <nvblox/core/unified_vector.h>
+#include <nvblox/sensors/image.h>
 
 #include <memory>
 

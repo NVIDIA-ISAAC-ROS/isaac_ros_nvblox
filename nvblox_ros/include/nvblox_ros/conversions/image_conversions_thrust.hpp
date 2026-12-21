@@ -18,7 +18,12 @@
 #ifndef NVBLOX_ROS__CONVERSIONS__IMAGE_CONVERSIONS_THRUST_HPP_
 #define NVBLOX_ROS__CONVERSIONS__IMAGE_CONVERSIONS_THRUST_HPP_
 
-#include <nvblox/nvblox.h>
+#include <nvblox/core/color.h>
+#include <nvblox/core/cuda_stream.h>
+#include <nvblox/sensors/image.h>
+
+#include <array>
+#include <cstdint>
 
 namespace nvblox
 {

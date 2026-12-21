@@ -18,7 +18,13 @@
 #ifndef NVBLOX_ROS__CONVERSIONS__POINTCLOUD_CONVERSIONS_HPP_
 #define NVBLOX_ROS__CONVERSIONS__POINTCLOUD_CONVERSIONS_HPP_
 
-#include <nvblox/nvblox.h>
+#include <nvblox/core/color.h>
+#include <nvblox/core/cuda_stream.h>
+#include <nvblox/core/time.h>
+#include <nvblox/core/types.h>
+#include <nvblox/core/unified_vector.h>
+#include <nvblox/sensors/lidar.h>
+#include <nvblox/sensors/pointcloud.h>
 
 #include <memory>
 #include <string>

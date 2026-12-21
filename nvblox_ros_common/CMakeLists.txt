@@ -42,6 +42,12 @@ target_include_directories(${PROJECT_NAME}_lib PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_check_cuda_errors test/test_check_cuda_errors.cpp)
+  target_link_libraries(test_check_cuda_errors ${PROJECT_NAME}_lib)
+endif()
+
 ###########
 # INSTALL #
 ###########

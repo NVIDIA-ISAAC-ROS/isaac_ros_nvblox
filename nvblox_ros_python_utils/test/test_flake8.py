@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
+
 from ament_flake8.main import main_with_errors
 import pytest
 
@@ -19,7 +21,15 @@ import pytest
 @pytest.mark.flake8
 @pytest.mark.linter
 def test_flake8():
-    rc, errors = main_with_errors(argv=[])
+    # Scope the scan to this package's own source directories (see
+    # test_copyright.py for why the bazel-out package dir itself isn't used).
+    # Absolute paths are used because flake8's own path resolution does not
+    # reliably find relative paths in this environment.
+    package_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rc, errors = main_with_errors(argv=[
+        os.path.join(package_dir, 'nvblox_ros_python_utils'),
+        os.path.join(package_dir, 'test'),
+    ])
     assert rc == 0, \
         'Found %d code style errors / warnings:\n' % len(errors) + \
         '\n'.join(errors)

@@ -387,8 +387,6 @@ protected:
     workspace_bounds_publisher_;
   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
     shapes_to_clear_publisher_;
-  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr
-    color_frame_overlay_publisher_;
   std::map<std::string, rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr>
   back_projected_depth_publisher_;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr

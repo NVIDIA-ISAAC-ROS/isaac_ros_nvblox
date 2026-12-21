@@ -50,6 +50,12 @@ target_include_directories(${PROJECT_NAME}_lib PUBLIC
 
 rclcpp_components_register_nodes(${PROJECT_NAME}_lib "nvblox::ImagePaddingCroppingNode")
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_image_padding_cropping_node test/test_image_padding_cropping_node.cpp)
+  target_link_libraries(test_image_padding_cropping_node ${PROJECT_NAME}_lib)
+endif()
+
 ############
 # BINARIES #
 ############

@@ -36,6 +36,14 @@ message( STATUS "CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE}" )
 # find dependencies
 find_package(ament_cmake REQUIRED)
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(nvblox_msgs REQUIRED)
+  ament_add_gtest(test_nvblox_hash_utils test/test_nvblox_hash_utils.cpp)
+  target_include_directories(test_nvblox_hash_utils PRIVATE include)
+  target_link_libraries(test_nvblox_hash_utils ${nvblox_msgs_TARGETS})
+endif()
+
 # rviz (and Qt) are unavailable in minimal/headless environments (e.g. the
 # ROS 2 Lyrical dev container). Build this plugin only when rviz is present.
 find_package(rviz_common QUIET)

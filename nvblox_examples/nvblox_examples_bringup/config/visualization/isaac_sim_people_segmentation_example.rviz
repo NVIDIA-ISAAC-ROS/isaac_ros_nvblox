@@ -140,20 +140,6 @@ Visualization Manager:
           Max Value: 1
           Median window: 5
           Min Value: 0
-          Name: Color Overlay
-          Normalize Range: true
-          Topic:
-            Depth: 5
-            Durability Policy: Volatile
-            History Policy: Keep Last
-            Reliability Policy: Reliable
-            Value: /nvblox_node/dynamic_color_frame_overlay
-          Value: true
-        - Class: rviz_default_plugins/Image
-          Enabled: true
-          Max Value: 1
-          Median window: 5
-          Min Value: 0
           Name: Depth Overlay
           Normalize Range: true
           Topic:
@@ -511,8 +497,6 @@ Visualization Manager:
     Saved: ~
 Window Geometry:
   Color Image:
-    collapsed: false
-  Color Overlay:
     collapsed: false
   Depth Image:
     collapsed: false

@@ -16,10 +16,15 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "nvblox_ros/conversions/esdf_and_gradients_conversions.hpp"
 
+#include <cassert>
 #include <cmath>
 #include <cstring>
 
+#include <rclcpp/logging.hpp>
+
 #include <nvblox/core/types.h>
+#include <nvblox/geometry/bounding_boxes.h>
+#include <nvblox/geometry/bounding_spheres.h>
 #include <nvblox/map/unified_3d_grid.h>
 #include <nvblox/map/voxels.h>
 #include <nvblox/map/internal/cuda/impl/layer_to_3d_grid_impl.cuh>
