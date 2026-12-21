@@ -65,6 +65,10 @@ install(TARGETS ${lib_name}
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   ament_lint_auto_find_test_dependencies()
+
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_nvblox_costmap_layer test/test_nvblox_costmap_layer.cpp)
+  target_link_libraries(test_nvblox_costmap_layer ${lib_name})
 endif()
 
 # === Ament work ===

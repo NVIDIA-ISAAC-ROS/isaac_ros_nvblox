@@ -19,5 +19,7 @@ import pytest
 @pytest.mark.linter
 @pytest.mark.pep257
 def test_pep257():
-    rc = main(argv=['.', 'test'])
+    # Scope the scan to this package's own source directories (see
+    # test_copyright.py for why the bazel-out package dir itself isn't used).
+    rc = main(argv=['nvblox_ros_python_utils', 'test'])
     assert rc == 0, 'Found code style errors / warnings'

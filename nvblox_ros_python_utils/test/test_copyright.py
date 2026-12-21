@@ -19,5 +19,9 @@ import pytest
 @pytest.mark.copyright
 @pytest.mark.linter
 def test_copyright():
-    rc = main(argv=['.', 'test'])
+    # Scope the scan to this package's own source directories. Scanning '.'
+    # (the bazel-out package dir) would also walk into the bundled ROS
+    # install tree and Bazel-generated shim files that are pulled in as
+    # runfiles data, which are not part of this package's source.
+    rc = main(argv=['nvblox_ros_python_utils', 'test'])
     assert rc == 0, 'Found errors'

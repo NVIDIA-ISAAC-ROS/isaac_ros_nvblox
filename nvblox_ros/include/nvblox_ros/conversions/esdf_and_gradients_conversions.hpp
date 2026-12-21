@@ -18,12 +18,16 @@
 #ifndef NVBLOX_ROS__CONVERSIONS__ESDF_AND_GRADIENTS_CONVERSIONS_HPP_
 #define NVBLOX_ROS__CONVERSIONS__ESDF_AND_GRADIENTS_CONVERSIONS_HPP_
 
-#include <nvblox/nvblox.h>
+#include <nvblox/core/cuda_stream.h>
+#include <nvblox/core/types.h>
+#include <nvblox/geometry/bounding_shape.h>
+#include <nvblox/map/common_names.h>
+#include <nvblox/map/unified_3d_grid.h>
 
 #include <memory>
 #include <vector>
 
-#include <rclcpp/rclcpp.hpp>
+#include <rclcpp/logger.hpp>
 
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <std_msgs/msg/float32_multi_array.hpp>

@@ -398,11 +398,6 @@ void NvbloxNode::advertiseTopics()
       create_publisher<nvblox_msgs::msg::DistanceMapSlice>("~/pessimistic_static_map_slice", 1);
   }
 
-  if (isHumanMapping(params_.mapping_type)) {
-    // Add additional debug output for human mapping
-    color_frame_overlay_publisher_ =
-      create_publisher<sensor_msgs::msg::Image>("~/dynamic_color_frame_overlay", 1);
-  }
   if (isUsingHumanOrDynamicMapper(params_.mapping_type)) {
     // Debug output for dynamics
     dynamic_points_publisher_ =
@@ -1129,7 +1124,7 @@ void NvbloxNode::publishHumanDebugOutput(const std::string & camera_frame_id, co
     dynamic_points_publisher_->publish(pointcloud_msg);
   }
 
-  // Publish depth and color overlay
+  // Publish depth overlay
   if (dynamic_depth_frame_overlay_publisher_->get_subscription_count() > 0) {
     sensor_msgs::msg::Image img_msg;
     const ColorImage & depth_overlay = multi_mapper_->getLastDepthFrameMaskOverlay();

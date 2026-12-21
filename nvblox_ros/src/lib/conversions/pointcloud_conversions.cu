@@ -19,7 +19,9 @@
 #include <thrust/execution_policy.h>
 #include <thrust/extrema.h>
 #include <thrust/transform.h>
-#include <rclcpp/rclcpp.hpp>
+#include <fstream>
+#include <rclcpp/time.hpp>
+#include <nvblox/io/csv.h>
 #include <sensor_msgs/point_cloud2_iterator.hpp>
 
 #include "nvblox_ros/conversions/pointcloud_conversions.hpp"

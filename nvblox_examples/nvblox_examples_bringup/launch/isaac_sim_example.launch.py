@@ -18,10 +18,31 @@
 import isaac_ros_launch_utils as lu
 from launch import LaunchDescription
 from launch.conditions import IfCondition
-from launch_ros.actions import SetParameter
+from launch_ros.actions import Node, SetParameter
 
 from nvblox_ros_python_utils.nvblox_constants import NVBLOX_CONTAINER_NAME
 from nvblox_ros_python_utils.nvblox_launch_utils import NvbloxCamera, NvbloxMode
+
+
+def add_carter_camera_frame_aliases(args: lu.ArgumentContainer) -> list[Node]:
+    if lu.is_valid(args.rosbag) or not lu.is_true(args.carter_camera_frame_aliases):
+        return []
+
+    # The Carter sample labels depth and CameraInfo as *_left_optical.
+    # Its TF tree already publishes the same optical pose as *_left_rgb.
+    cameras = ('front', 'left', 'right')[:int(args.num_cameras)]
+    return [
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name=f'{camera}_stereo_camera_optical_frame_alias',
+            arguments=[
+                '--frame-id', f'{camera}_stereo_camera_left_rgb',
+                '--child-frame-id', f'{camera}_stereo_camera_left_optical',
+            ],
+        )
+        for camera in cameras
+    ]
 
 
 def generate_launch_description() -> LaunchDescription:
@@ -52,6 +73,13 @@ def generate_launch_description() -> LaunchDescription:
         True,
         description='Whether to enable nav2 for navigation in Isaac Sim.',
         cli=True)
+    args.add_arg(
+        'carter_camera_frame_aliases',
+        True,
+        description='Publish optical frame aliases for the Isaac Sim 6.0 Carter sample. '
+                    'Disable for scenes that already publish these optical frames.',
+        cli=True)
+    args.add_opaque_function(add_carter_camera_frame_aliases)
     actions = args.get_launch_actions()
 
     # Globally set use_sim_time
