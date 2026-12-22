@@ -23,6 +23,8 @@
 #include <tf2_ros/transform_listener.h>
 #include <string>
 #include <memory>
+#include <vector>
+#include <geometry_msgs/msg/point.hpp>
 #include <nav2_costmap_2d/costmap_layer.hpp>
 #include <nav2_costmap_2d/layer.hpp>
 #include <nav2_costmap_2d/layered_costmap.hpp>
@@ -64,6 +66,10 @@ private:
   float inflation_distance_ = 0.5f;
   // This should not include any "special" values like 255.
   uint8_t max_cost_value_ = 252;
+  // Clears the cells under the robot footprint, as Nav2's obstacle layer does. Meant for binary
+  // mode followed by Nav2's inflation layer: in gradient mode, the inflation that nvblox computes
+  // around an artifact under the robot remains outside the footprint.
+  bool footprint_clearing_enabled_ = false;
 
   // Subscribers
   rclcpp::Subscription<nvblox_msgs::msg::DistanceMapSlice>::SharedPtr
@@ -71,6 +77,10 @@ private:
 
   // State
   nvblox_msgs::msg::DistanceMapSlice::ConstSharedPtr slice_;
+
+  // Robot footprint at the pose of the last updateBounds call, in the nav2 costmap global frame.
+  // Empty while footprint clearing is disabled.
+  std::vector<geometry_msgs::msg::Point> transformed_footprint_;
 
   // Global frame of the nav2 costmap.
   // This should match with the global_frame of the corresponding global_costmap/local_costmap.

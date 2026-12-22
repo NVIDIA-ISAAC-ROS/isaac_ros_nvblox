@@ -54,6 +54,8 @@ void NvbloxCostmapLayer::onInitialize()
     node->declare_parameter<float>(getFullName("inflation_distance"), inflation_distance_);
   max_cost_value_ =
     node->declare_parameter<uint8_t>(getFullName("max_cost_value"), max_cost_value_);
+  footprint_clearing_enabled_ = node->declare_parameter<bool>(
+    getFullName("footprint_clearing_enabled"), footprint_clearing_enabled_);
 
   RCLCPP_INFO_STREAM(
     node->get_logger(),
@@ -78,9 +80,19 @@ void NvbloxCostmapLayer::onInitialize()
 // The method is called to ask the plugin: which area of costmap it needs to
 // update.
 void NvbloxCostmapLayer::updateBounds(
-  double /*robot_x*/, double /*robot_y*/, double /*robot_yaw*/,
+  double robot_x, double robot_y, double robot_yaw,
   double * min_x, double * min_y, double * max_x, double * max_y)
 {
+  if (footprint_clearing_enabled_) {
+    nav2_costmap_2d::transformFootprint(
+      robot_x, robot_y, robot_yaw, getFootprint(), transformed_footprint_);
+    for (const auto & point : transformed_footprint_) {
+      touch(point.x, point.y, min_x, min_y, max_x, max_y);
+    }
+  } else {
+    transformed_footprint_.clear();
+  }
+
   // We give the full AABB of the map that we have available to the
   // upstream controller.
   // According to nav2 the bounds can only grow bigger. So we only update the
@@ -213,6 +225,11 @@ void NvbloxCostmapLayer::updateCosts(
       }
       costmap_array[index] = cost;
     }
+  }
+
+  // The robot cannot be inside an obstacle, so what nvblox reports there is a mapping artifact.
+  if (!transformed_footprint_.empty()) {
+    setConvexPolygonCost(transformed_footprint_, nav2_costmap_2d::FREE_SPACE);
   }
 
   // This combines the master costmap with the current costmap by taking
